@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adem | Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+    background:#0f172a;
+    color:white;
+    scroll-behavior:smooth;
+}
+
+/* HEADER */
+header{
+    position:fixed;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+.logo{
+    font-weight:900;
+    font-size:22px;
+    background:linear-gradient(90deg,#00f5ff,#ff0080);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+nav{
+    display:flex;
+}
+nav a{
+    margin-left:25px;
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+nav a:hover{color:#00f5ff;}
+.menu{display:none;font-size:28px;cursor:pointer;}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 20px;
+    background:linear-gradient(120deg,#0f172a,#1e293b);
+}
+.hero h1{
+    font-size:60px;
+    font-weight:900;
+}
+.hero span{
+    background:linear-gradient(90deg,#00f5ff,#ff0080);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.hero p{
+    max-width:700px;
+    margin-top:20px;
+    opacity:0.8;
+}
+.btn{
+    margin-top:40px;
+    padding:15px 50px;
+    border-radius:50px;
+    border:none;
+    background:linear-gradient(90deg,#00f5ff,#ff0080);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.4s;
+}
+.btn:hover{transform:scale(1.1);}
+
+/* SECTIONS */
+section{
+    padding:120px 8%;
+    text-align:center;
+}
+section h2{
+    font-size:40px;
+    margin-bottom:50px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:40px;
+    border-radius:20px;
+    transition:0.4s;
+}
+.card:hover{
+    transform:translateY(-10px);
+    background:rgba(255,255,255,0.1);
+}
+
+/* ABOUT */
+.about{
+    max-width:900px;
+    margin:auto;
+    line-height:1.8;
+    opacity:0.9;
+}
+
+/* SKILLS */
+.skill{
+    margin:20px 0;
+    text-align:left;
+}
+.bar{
+    height:10px;
+    background:#1e293b;
+    border-radius:20px;
+    overflow:hidden;
+}
+.fill{
+    height:100%;
+    background:linear-gradient(90deg,#00f5ff,#ff0080);
+}
+
+/* CONTACT */
+form{
+    max-width:500px;
+    margin:40px auto 0;
+    display:flex;
+    flex-direction:column;
+}
+input, textarea{
+    margin-bottom:20px;
+    padding:15px;
+    border-radius:20px;
+    border:none;
+    outline:none;
+}
+button{
+    padding:15px;
+    border-radius:50px;
+    border:none;
+    background:linear-gradient(90deg,#00f5ff,#ff0080);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+footer{
+    padding:40px;
+    text-align:center;
+    background:#0a0f1f;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .hero h1{font-size:35px;}
+    nav{
+        position:absolute;
+        top:70px;
+        right:0;
+        flex-direction:column;
+        background:#111;
+        width:200px;
+        padding:20px;
+        transform:translateX(100%);
+        transition:0.4s;
+    }
+    nav.active{transform:translateX(0);}
+    nav a{margin:15px 0;}
+    .menu{display:block;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">LMNASRY-ADEM</div>
+<div class="menu" onclick="toggleMenu()">☰</div>
+<nav id="navMenu">
+<a href="#home">Accueil</a>
+<a href="#about">À propos</a>
+<a href="#services">Services</a>
+<a href="#skills">Compétences</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<h1>Je suis <span id="typing"></span></h1>
+<p>Développeur & Designer professionnel créant des expériences digitales puissantes et modernes.</p>
+<button class="btn" onclick="scrollToContact()">Travaillons Ensemble</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>À propos de moi</h2>
+<p class="about">
+Je suis Lmnasry , un développeur passionné spécialisé en création de sites web modernes,
+interfaces élégantes et solutions digitales puissantes.
+Je transforme les idées en expériences numériques professionnelles.
+</p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<h2>Services</h2>
+<div class="grid">
+<div class="card"><h3>Web Development</h3><p>Sites rapides et modernes.</p></div>
+<div class="card"><h3>UI/UX Design</h3><p>Design incroyable et professionnel.</p></div>
+<div class="card"><h3>Branding</h3><p>Identité visuelle forte.</p></div>
+<div class="card"><h3>SEO</h3><p>Optimisation Google.</p></div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2>Compétences</h2>
+
+<div class="skill">
+<p>HTML</p>
+<div class="bar"><div class="fill" style="width:95%"></div></div>
+</div>
+
+<div class="skill">
+<p>CSS</p>
+<div class="bar"><div class="fill" style="width:90%"></div></div>
+</div>
+
+<div class="skill">
+<p>JavaScript</p>
+<div class="bar"><div class="fill" style="width:85%"></div></div>
+</div>
+
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+<h2>Portfolio</h2>
+<div class="grid">
+<div class="card"><h3>Projet 1</h3><p>Site E-commerce moderne.</p></div>
+<div class="card"><h3>Projet 2</h3><p>Application Web interactive.</p></div>
+<div class="card"><h3>Projet 3</h3><p>Landing Page premium.</p></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" action="https://formsubmit.co/ademmns11@email.com" method="POST">
+<h2>Contact</h2>
+<form onsubmit="sendMessage(event)">
+<input type="text" placeholder="Votre Nom" required>
+<input type="email" placeholder="Votre Email" required>
+<textarea rows="5" placeholder="Votre Message" required></textarea>
+<button type="submit">Envoyer</button>
+</form>
+<p id="message"></p>
+</section>
+
+<footer>
+© 2026 - LMNASRY ADEM - Developer – Tous droits réservés © 
+</footer>
+
+<script>
+const text=["Développeur Web","UI/UX Designer","Creative Expert"];
+let i=0,j=0,currentText="",isDeleting=false;
+
+function type(){
+if(i<text.length){
+if(!isDeleting && j<=text[i].length){currentText=text[i].substring(0,j++);}
+if(isDeleting && j>=0){currentText=text[i].substring(0,j--);}
+if(j==text[i].length)isDeleting=true;
+if(j==0){isDeleting=false;i++;if(i==text.length)i=0;}
+document.getElementById("typing").innerHTML=currentText;
+}
+}
+setInterval(type,100);
+
+function scrollToContact(){
+document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+}
+
+function sendMessage(e){
+e.preventDefault();
+document.getElementById("message").innerText="✔ Message envoyé avec succès !";
+}
+
+function toggleMenu(){
+document.getElementById("navMenu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
